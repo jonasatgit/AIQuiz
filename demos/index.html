@@ -14,7 +14,7 @@
       document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=lab-stamp" />
+  <link rel="stylesheet" href="styles.css?v=mobile-workbench" />
   <link rel="stylesheet" href="llm.css" />
 </head>
 <body class="perceptron-page">
@@ -108,12 +108,15 @@
         </section>
       </div>
 
-      <ol class="sticky-notes" aria-label="Getting started">
+      <details class="getting-started" id="gettingStarted" open>
+        <summary>How to use <span>Tap the input lights to set your pattern.</span></summary>
+        <ol class="sticky-notes" aria-label="Getting started">
         <li class="sticky-note"><span class="sticky-number">1</span><p><strong>Set the pattern.</strong> Press the sixteen input lights to turn pixels on or off.</p></li>
         <li class="sticky-note"><span class="sticky-number">2</span><p><strong>Edit exact weights.</strong> Click a dial, type a number, and press Enter. No dragging required.</p></li>
         <li class="sticky-note"><span class="sticky-number">3</span><p><strong>Read the decision.</strong> A score of zero or more produces output 1; a negative score produces 0.</p></li>
         <li class="sticky-note"><span class="sticky-number">4</span><p><strong>Teach by correction.</strong> Label the current pattern; weights update only when the machine is wrong.</p></li>
-      </ol>
+        </ol>
+      </details>
     </section>
 
     <section class="console" aria-label="Perceptron controls and readout">
@@ -148,7 +151,7 @@
 
   </main>
 
-  <div class="dial-editor" id="dialEditor" hidden>
+  <dialog class="dial-editor" id="dialEditor" aria-labelledby="editorLabel" hidden>
     <div class="editor-pointer"></div>
     <label id="editorLabel" for="dialInput">WEIGHT 01</label>
     <div class="editor-input-row">
@@ -156,10 +159,10 @@
       <input id="dialInput" type="number" min="-30" max="30" step="0.1" inputmode="decimal" />
       <button id="incrementBtn" aria-label="Increase value">+</button>
     </div>
-    <div class="editor-actions"><button id="cancelEdit">Cancel</button><button id="applyEdit">Apply</button></div>
-  </div>
+    <div class="editor-actions"><button class="editor-sign" id="toggleSignBtn" aria-label="Change value sign">+/-</button><button id="cancelEdit">Cancel</button><button id="applyEdit">Apply</button></div>
+  </dialog>
 
-  <script src="app.js?v=wide-workbench"></script>
+  <script src="app.js?v=mobile-workbench"></script>
   <script src="embed.js"></script>
 </body>
 </html>

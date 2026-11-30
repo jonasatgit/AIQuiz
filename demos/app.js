@@ -17,6 +17,16 @@
   const editor = $('#dialEditor');
   const dialInput = $('#dialInput');
   const editorLabel = $('#editorLabel');
+  const mobileLayout = window.matchMedia('(max-width: 900px)');
+  const gettingStarted = $('#gettingStarted');
+  const parentFrame = window.frameElement;
+  const viewportWindow = parentFrame ? window.parent : window;
+
+  gettingStarted.open = !mobileLayout.matches;
+  mobileLayout.addEventListener('change', () => {
+    gettingStarted.open = !mobileLayout.matches;
+    if (state.editing) closeEditor();
+  });
 
   const format = (value, digits = 1) => {
     const n = Math.abs(value) < 0.00001 ? 0 : value;
@@ -50,7 +60,7 @@
         y: (side === 'top' ? rect.top + 5 : rect.bottom - 5) - base.top
       };
     };
-    const mobile = window.matchMedia('(max-width: 680px)').matches;
+    const mobile = mobileLayout.matches;
     const stacked = window.matchMedia('(max-width: 1300px)').matches;
     const cableRuns = [
       { from: '.led-module', to: '.weight-panel', start: .52, end: .2 },
@@ -183,6 +193,18 @@
     $('#needleGroup').setAttribute('transform', `rotate(${angle.toFixed(2)} 150 145)`);
   }
 
+  function positionMobileEditor() {
+    if (!editor.open || !mobileLayout.matches) return;
+    const viewport = viewportWindow.visualViewport;
+    const frameTop = parentFrame ? parentFrame.getBoundingClientRect().top : 0;
+    const top = Math.max(0, (viewport?.offsetTop || 0) - frameTop);
+    const bottom = Math.min(window.innerHeight, (viewport?.offsetTop || 0) +
+      (viewport?.height || viewportWindow.innerHeight) - frameTop);
+    editor.style.maxHeight = `${Math.max(0, bottom - top - 24)}px`;
+    editor.style.left = `${(window.innerWidth - editor.getBoundingClientRect().width) / 2}px`;
+    editor.style.top = `${Math.max(top + 12, bottom - editor.getBoundingClientRect().height - 12)}px`;
+  }
+
   function openEditor(button, index, isBias) {
     state.editing = { button, index, isBias };
     const value = isBias ? state.bias : state.weights[index];
@@ -192,6 +214,13 @@
     dialInput.value = Number(value.toFixed(2));
     editor.hidden = false;
 
+    if (mobileLayout.matches) {
+      editor.showModal();
+      positionMobileEditor();
+      requestAnimationFrame(() => { dialInput.focus(); dialInput.select(); });
+      return;
+    }
+    editor.show();
     const rect = button.getBoundingClientRect();
     const width = 240;
     let left = rect.left + rect.width / 2 - 28;
@@ -205,8 +234,12 @@
   }
 
   function closeEditor() {
+    const button = state.editing?.button;
+    editor.close();
     editor.hidden = true;
+    editor.style.maxHeight = '';
     state.editing = null;
+    button?.focus({ preventScroll: true });
   }
 
   function applyEditor() {
@@ -279,14 +312,31 @@
 
   $('#applyEdit').addEventListener('click', applyEditor);
   $('#cancelEdit').addEventListener('click', closeEditor);
+  editor.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeEditor();
+  });
+  viewportWindow.visualViewport?.addEventListener('resize', positionMobileEditor);
+  viewportWindow.visualViewport?.addEventListener('scroll', positionMobileEditor);
+  viewportWindow.addEventListener('scroll', positionMobileEditor);
   $('#incrementBtn').addEventListener('click', () => { dialInput.stepUp(); dialInput.focus(); });
   $('#decrementBtn').addEventListener('click', () => { dialInput.stepDown(); dialInput.focus(); });
+  $('#toggleSignBtn').addEventListener('click', () => {
+    if (!Number.isFinite(dialInput.valueAsNumber)) {
+      dialInput.setCustomValidity('Enter a valid number.');
+      dialInput.reportValidity();
+      return;
+    }
+    dialInput.setCustomValidity('');
+    dialInput.valueAsNumber = -dialInput.valueAsNumber;
+    dialInput.focus();
+  });
   dialInput.addEventListener('keydown', (event) => {
     if (event.key === 'Enter') applyEditor();
     if (event.key === 'Escape') closeEditor();
   });
   document.addEventListener('pointerdown', (event) => {
-    if (!editor.hidden && !editor.contains(event.target) && !event.target.closest('.knob-control')) applyEditor();
+    if (!editor.hidden && !mobileLayout.matches && !editor.contains(event.target) && !event.target.closest('.knob-control')) applyEditor();
   });
 
   $('#loadLBtn').addEventListener('click', () => {

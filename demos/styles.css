@@ -202,11 +202,85 @@ h1 span { color: var(--orange); font-style: italic; }
 .button-row{display:flex;gap:8px;flex-wrap:wrap}.btn,.teach{border:1px solid #4a4640;background:#24221f;color:#cfc7b7;padding:10px 13px;cursor:pointer;font:700 10px "Segoe UI",sans-serif;letter-spacing:.04em;transition:.18s}.btn:hover,.teach:hover{transform:translateY(-1px);border-color:#777066;background:#302d29}.btn:active,.teach:active{transform:translateY(1px)}.btn-primary{background:var(--orange);border-color:#ef6946;color:#fff}.btn-primary:hover{background:#f15d37}.training-row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid #302d28}.training-row label{font:7px monospace;color:#888178;letter-spacing:.08em}.training-row input{display:block;margin-top:5px;width:86px;padding:8px;background:#0d0d0c;border:1px solid #4b4741;color:#e6ddca}.teach{padding:9px 12px}.teach span{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;margin-right:5px}.teach.positive span{background:#577b37}.teach.negative span{background:#813b31}.status-line{margin-top:14px;background:#0d0d0c;color:#9b9488;padding:10px 12px;border-left:2px solid #5d813d;font:10px/1.4 monospace}
 .dial-editor{position:fixed;z-index:1000;width:240px;padding:15px;background:#161715;border:1px solid #6e675d;box-shadow:0 16px 40px rgba(0,0,0,.65),inset 0 1px 0 #464640;color:#eee}.dial-editor[hidden]{display:none}.dial-editor label{display:block;color:#a8a193;font:bold 8px monospace;letter-spacing:.15em;margin-bottom:9px}.editor-input-row{display:grid;grid-template-columns:36px 1fr 36px}.editor-input-row button{border:1px solid #4f4c46;background:#292824;color:#ddd;cursor:pointer}.editor-input-row input{min-width:0;border:1px solid #e15b39;background:#090a09;color:#fff;text-align:center;padding:10px;font:bold 17px monospace;outline:0}.editor-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:10px}.editor-actions button{border:1px solid #4b4842;background:#282622;color:#bbb;padding:6px 10px;cursor:pointer;font-size:9px}.editor-actions button:last-child{background:var(--orange);border-color:var(--orange);color:white}.editor-pointer{position:absolute;width:12px;height:12px;background:#161715;border-left:1px solid #6e675d;border-top:1px solid #6e675d;transform:rotate(45deg);top:-7px;left:25px}
 .dial-editor{position:absolute}
+.getting-started { display:contents; }
+.getting-started > summary { display:none; }
+.dial-editor { inset:auto; margin:0; }
+.editor-sign { display:none; }
 @media (max-width:1180px){.baseplate{grid-template-columns:minmax(210px,1fr) minmax(350px,1.4fr) 170px 205px;gap:10px;padding-left:20px;padding-right:20px}.knob-grid{padding-left:10px;padding-right:10px}.knob-control{width:67px}.wire-layer{opacity:.72}.meter-numbers{top:50px}.digital-screen{padding-left:7px;padding-right:7px}.digital-row strong{font-size:15px}}
 @media (max-width:1300px){.workbench{padding:22px}.baseplate{display:grid;grid-template-columns:minmax(210px,1fr) minmax(320px,1.4fr);grid-template-areas:"leds weights" "circuit meter";align-items:start;padding-top:110px;row-gap:100px;min-width:0;overflow:hidden}.led-module{grid-area:leds;width:min(100%,max(264px,90%));justify-self:center;margin:50px 0 0}.weight-panel{grid-area:weights}.compute-module{grid-area:circuit;margin:24px auto 0;width:min(240px,100%)}.meter-module{grid-area:meter;margin:24px auto 0;width:230px}.console{grid-template-columns:1fr}}
 @media (max-width:1000px){.sticky-notes{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
 @media (min-width:681px) and (max-width:760px){.workbench{padding:10px}.baseplate{grid-template-columns:minmax(264px,1fr) minmax(320px,1.4fr);padding-left:12px;padding-right:12px}}
 @media (max-width:680px){.site-shell{width:100%;padding-top:28px}.hero-row{align-items:flex-start}.model-plate{display:none}.hero{width:90vw}.hero p{font-size:13px;line-height:1.5}.workbench{border-radius:0;padding:14px;overflow:visible}.baseplate{min-width:0;width:100%;min-height:0;padding:30px 14px 22px;display:grid;grid-template-columns:1fr;grid-template-areas:"leds" "weights" "circuit" "meter";gap:72px;align-items:start}.led-module{grid-area:leds;width:min(95%,290px);margin:0;justify-self:center}.weight-panel{grid-area:weights;width:100%}.knob-grid{padding-left:4px;padding-right:4px}.knob-control{width:64px}.compute-module{grid-area:circuit;width:min(255px,100%);margin:0;justify-self:center}.meter-module{grid-area:meter;width:100%;margin:0}.sticky-notes{width:min(92%,360px);grid-template-columns:1fr;gap:20px;margin-top:-12px}.sticky-note{min-height:0}.console{width:calc(100% - 28px)}.score-row{grid-template-columns:1fr 1fr}.editor-pointer{display:none}}
 @media (max-width:360px){.baseplate{grid-template-columns:minmax(0,1fr)}.knob-grid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:0}.knob-grid .knob-control{width:100%;max-width:64px}.knob-grid .knob-control::before{left:0;right:0;font-size:5px;letter-spacing:0}.knob-grid .knob-dial{left:50%;transform:translateX(-50%)}}
+@media (max-width:900px) {
+  .perceptron-page .site-shell { width:100%; }
+  .perceptron-page .hero { margin-bottom:18px; padding-inline:18px; }
+  .perceptron-page .hero-row { align-items:flex-start; }
+  .perceptron-page .hero h1 { display:block; font-size:28px; }
+  .perceptron-page .hero p { display:block; margin:6px 0 0; font-size:14px; line-height:1.5; }
+  .perceptron-page .model-plate { display:none; }
+  .perceptron-page .workbench { border-radius:0; padding:14px; }
+  .perceptron-page .baseplate {
+    width:100%; min-width:0; min-height:0; padding:24px 12px;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"leds" "weights" "circuit" "meter";
+    gap:36px; align-items:start;
+  }
+  .perceptron-page .led-module { width:min(100%,290px); margin:0; justify-self:center; padding:18px 16px 26px; }
+  .perceptron-page .led-grid { gap:10px; }
+  .perceptron-page .weight-panel { width:min(100%,380px); min-height:0; justify-self:center; }
+  .perceptron-page .panel-header { padding-inline:14px; }
+  .perceptron-page .panel-header h2 { font-size:14px; letter-spacing:.07em; }
+  .perceptron-page .panel-caption { margin-inline:14px; font-size:12px; text-transform:none; }
+  .perceptron-page .led-caption { font-size:12px; }
+  .perceptron-page .knob-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px 0; padding:7px 4px 12px; }
+  .perceptron-page .knob-grid .knob-control { width:100%; max-width:76px; height:80px; }
+  .perceptron-page .knob-grid .knob-dial { left:50%; transform:translateX(-50%); }
+  .perceptron-page .knob-control::before { left:0; right:0; font-size:6px; letter-spacing:0; }
+  .perceptron-page .knob-value { left:2px; right:2px; font-size:12px; line-height:20px; }
+  .perceptron-page .bias-label b { font-size:12px; }
+  .perceptron-page .bias-label small { font-size:10px; }
+  .perceptron-page .bias-line { width:20px; }
+  .perceptron-page .compute-module { width:min(100%,290px); margin:0; justify-self:center; min-height:0; }
+  .perceptron-page .compute-header h2 { font-size:12px; }
+  .perceptron-page .compute-header small { font-size:10px; }
+  .perceptron-page .digital-row { min-height:40px; }
+  .perceptron-page .digital-row span { font-size:11px; letter-spacing:0; }
+  .perceptron-page .digital-row strong { font-size:20px; }
+  .perceptron-page .compute-flow { font-size:10px; }
+  .perceptron-page .meter-module { width:min(100%,230px); height:auto; margin:0; justify-self:center; }
+  .perceptron-page .meter-case { height:auto; }
+  .perceptron-page .meter-face { height:auto; aspect-ratio:300 / 175; }
+  .perceptron-page .meter-base { height:60px; }
+  .perceptron-page .result-lamp-row small { font-size:11px; }
+  .perceptron-page .result-lamp-row strong { font-size:18px; }
+  .perceptron-page .getting-started { display:block; position:relative; z-index:6; margin:24px auto 0; max-width:380px; }
+  .perceptron-page .getting-started > summary { display:list-item; padding:14px 18px; color:var(--ink); background:var(--cream); cursor:pointer; font-size:16px; }
+  .perceptron-page .getting-started > summary span { display:block; margin-top:6px; font-size:14px; line-height:1.5; }
+  .perceptron-page .sticky-notes { width:100%; grid-template-columns:1fr; gap:20px; margin-top:24px; }
+  .perceptron-page .sticky-note { min-height:0; }
+  .perceptron-page .sticky-note p { font-size:14px; }
+  .perceptron-page .console { width:calc(100% - 28px); max-width:600px; gap:14px; margin-top:18px; }
+  .perceptron-page .readout-card, .perceptron-page .control-card { min-width:0; padding:18px; }
+  .perceptron-page .card-kicker { font-size:12px; letter-spacing:.1em; }
+  .perceptron-page .formula { font-size:25px; }
+  .perceptron-page .score-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .perceptron-page .score-row small { font-size:11px; letter-spacing:0; }
+  .perceptron-page .equation-detail { font-size:12px; overflow-wrap:anywhere; }
+  .perceptron-page .btn, .perceptron-page .teach { min-height:44px; font-size:14px; }
+  .perceptron-page .button-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .perceptron-page .training-row label { width:100%; font-size:12px; }
+  .perceptron-page .training-row input { min-height:44px; font-size:16px; width:100%; }
+  .perceptron-page .teach { width:100%; text-align:left; }
+  .perceptron-page .status-line { font-size:13px; line-height:1.5; }
+  .perceptron-page .dial-editor { position:fixed; width:min(360px,calc(100% - 24px)); overflow:auto; border-radius:8px; padding:18px; }
+  .perceptron-page .dial-editor::backdrop { background:rgba(0,0,0,.55); }
+  .perceptron-page .editor-pointer { display:none; }
+  .perceptron-page .dial-editor label { font-size:12px; }
+  .perceptron-page .editor-input-row { grid-template-columns:44px minmax(0,1fr) 44px; }
+  .perceptron-page .editor-input-row button { font-size:22px; min-height:44px; }
+  .perceptron-page .editor-actions button { min-height:44px; padding:10px 18px; font-size:14px; }
+  .perceptron-page .editor-sign { display:block; margin-right:auto; }
+}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 

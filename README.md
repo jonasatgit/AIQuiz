@@ -14,6 +14,7 @@ This website and its code were created with AI assistance. The content is educat
 - Personal bests are saved per playlist in this browser's local storage after a completed run. They are not synced or a secure competitive leaderboard.
 - Two hidden buttons sit at the left and right edges of the neuron animation above the quiz. The left starts an all-questions run, independent of the selected playlist; the right starts Neuron Run immediately. They are also reachable by keyboard. An all-questions run has a separate personal best for each question-bank size.
 - The Perceptron tab contains an interactive 4×4 classifier: toggle inputs, edit weights and bias, and teach it by correction.
+- On narrow screens, the perceptron keeps its vintage styling with stacked, touch-sized controls, expandable instructions, and a keyboard-aware value editor. The desktop layout is unchanged.
 - The LLM tab walks through a next-token prediction in a tiny decoder-only transformer with fixed, untrained weights. It is an educational demonstration, not a chatbot.
 - The demos are isolated from the quiz and each other. Switching tabs preserves their state and the current quiz; LLM playback pauses when its tab is hidden.
 - The searchable field guide contains all 45 concepts.
