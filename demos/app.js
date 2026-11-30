@@ -21,10 +21,6 @@
   const gettingStarted = $('#gettingStarted');
   const parentFrame = window.frameElement;
   const viewportWindow = parentFrame ? window.parent : window;
-  const landscapeLayout = viewportWindow.matchMedia('(orientation: landscape)');
-  const syncOrientation = () => document.body.classList.toggle('mobile-landscape', landscapeLayout.matches);
-  syncOrientation();
-  landscapeLayout.addEventListener('change', syncOrientation);
 
   gettingStarted.open = !mobileLayout.matches;
   mobileLayout.addEventListener('change', () => {

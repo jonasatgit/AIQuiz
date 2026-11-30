@@ -226,8 +226,8 @@ h1 span { color: var(--orange); font-style: italic; }
     grid-template-areas:"leds leds" "weights weights" "circuit meter";
     gap:32px 12px; align-items:start;
   }
-  .perceptron-page .led-module { width:min(100%,290px); margin:0; justify-self:center; padding:18px 16px 26px; }
-  .perceptron-page .led-grid { gap:10px; }
+  .perceptron-page .led-module { width:min(100%,220px); margin:0; justify-self:center; padding:14px 8px 20px; }
+  .perceptron-page .led-grid { gap:6px; }
   .perceptron-page .weight-panel { width:min(100%,380px); min-height:0; justify-self:center; }
   .perceptron-page .panel-header { padding-inline:14px; }
   .perceptron-page .panel-header h2 { font-size:14px; letter-spacing:.07em; }
@@ -299,52 +299,51 @@ h1 span { color: var(--orange); font-style: italic; }
   .perceptron-page .editor-sign { display:block; margin-right:auto; }
 }
 @media (min-width:600px) and (max-width:900px) {
-  .perceptron-page.mobile-landscape .hero { margin-bottom:12px; }
-  .perceptron-page.mobile-landscape .hero h1 { font-size:24px; }
-  .perceptron-page.mobile-landscape .hero p { font-size:12px; margin-top:2px; }
-  .perceptron-page.mobile-landscape .workbench { padding:10px; }
-  .perceptron-page.mobile-landscape .baseplate {
-    grid-template-columns:minmax(214px,1fr) minmax(214px,1fr);
+  .perceptron-page .hero { margin-bottom:12px; }
+  .perceptron-page .hero h1 { font-size:24px; }
+  .perceptron-page .hero p { font-size:12px; margin-top:2px; }
+  .perceptron-page .workbench { padding:10px; }
+  .perceptron-page .baseplate {
+    grid-template-columns:minmax(208px,.8fr) minmax(228px,1.2fr);
     grid-template-areas:"leds weights" "circuit meter";
     padding:26px 12px 18px;
     gap:32px 20px;
   }
-  .perceptron-page.mobile-landscape .led-module { align-self:center; padding:16px 8px 24px; }
-  .perceptron-page.mobile-landscape .led-grid { gap:6px; }
-  .perceptron-page.mobile-landscape .knob-grid { gap:8px 0; }
-  .perceptron-page.mobile-landscape .knob-grid .knob-control { height:68px; }
-  .perceptron-page.mobile-landscape .knob-value { font-size:11px; line-height:16px; }
-  .perceptron-page.mobile-landscape .panel-caption { font-size:11px; margin-bottom:8px; }
-  .perceptron-page.mobile-landscape .compute-module { max-width:290px; }
-  .perceptron-page.mobile-landscape .digital-row { display:flex; min-height:38px; }
-  .perceptron-page.mobile-landscape .digital-row span { font-size:11px; }
-  .perceptron-page.mobile-landscape .digital-row strong { font-size:20px; }
-  .perceptron-page.mobile-landscape .compute-flow { display:flex; font-size:10px; }
-  .perceptron-page.mobile-landscape .meter-module { width:min(100%,230px); }
-  .perceptron-page.mobile-landscape .console { max-width:none; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); }
-  .perceptron-page.mobile-landscape .getting-started { max-width:none; }
-  .perceptron-page.mobile-landscape .getting-started > summary span { display:inline; margin-left:12px; }
-  .perceptron-page.mobile-landscape .sticky-notes { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .perceptron-page .led-module { width:208px; align-self:center; }
+  .perceptron-page .led-grid { gap:2px; }
+  .perceptron-page .knob-grid { gap:13px 5px; }
+  .perceptron-page .knob-grid .knob-control { max-width:72px; height:70px; }
+  .perceptron-page .knob-value { font-size:11px; line-height:14px; }
+  .perceptron-page .panel-caption { font-size:11px; margin-bottom:8px; }
+  .perceptron-page .compute-module { max-width:290px; }
+  .perceptron-page .digital-row { display:flex; min-height:38px; }
+  .perceptron-page .digital-row span { font-size:11px; }
+  .perceptron-page .digital-row strong { font-size:20px; }
+  .perceptron-page .compute-flow { display:flex; font-size:10px; }
+  .perceptron-page .meter-module { width:min(100%,230px); }
+  .perceptron-page .console { max-width:none; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); }
+  .perceptron-page .getting-started { max-width:none; }
+  .perceptron-page .getting-started > summary span { display:inline; margin-left:12px; }
+  .perceptron-page .sticky-notes { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (min-width:800px) and (max-width:900px) {
-  .perceptron-page.mobile-landscape .baseplate {
-    grid-template-columns:minmax(214px,1.1fr) minmax(204px,1.1fr) minmax(150px,.8fr) minmax(140px,.7fr);
+  .perceptron-page .baseplate {
+    grid-template-columns:minmax(208px,.9fr) minmax(228px,1.3fr) minmax(150px,.8fr) minmax(140px,.7fr);
     grid-template-areas:"leds weights circuit meter";
     gap:8px;
     align-items:start;
     padding-top:46px;
   }
-  .perceptron-page.mobile-landscape .led-module,
-  .perceptron-page.mobile-landscape .compute-module { align-self:start; }
-  .perceptron-page.mobile-landscape .led-caption { font-size:10px; }
-  .perceptron-page.mobile-landscape .led-grid { gap:4px; }
-  .perceptron-page.mobile-landscape .panel-header { padding:16px 10px 2px; gap:6px; }
-  .perceptron-page.mobile-landscape .panel-header h2 { font-size:11px; letter-spacing:0; }
-  .perceptron-page.mobile-landscape .panel-caption { margin-inline:10px; }
-  .perceptron-page.mobile-landscape .digital-row { display:grid; min-height:48px; }
-  .perceptron-page.mobile-landscape .digital-row span { font-size:10px; }
-  .perceptron-page.mobile-landscape .digital-row strong { font-size:18px; }
-  .perceptron-page.mobile-landscape .compute-flow { display:none; }
+  .perceptron-page .led-module,
+  .perceptron-page .compute-module { align-self:start; }
+  .perceptron-page .led-caption { font-size:10px; }
+  .perceptron-page .panel-header { padding:16px 10px 2px; gap:6px; }
+  .perceptron-page .panel-header h2 { font-size:11px; letter-spacing:0; }
+  .perceptron-page .panel-caption { margin-inline:10px; }
+  .perceptron-page .digital-row { display:grid; min-height:48px; }
+  .perceptron-page .digital-row span { font-size:10px; }
+  .perceptron-page .digital-row strong { font-size:18px; }
+  .perceptron-page .compute-flow { display:none; }
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
