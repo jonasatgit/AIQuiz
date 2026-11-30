@@ -222,9 +222,9 @@ h1 span { color: var(--orange); font-style: italic; }
   .perceptron-page .workbench { border-radius:0; padding:14px; }
   .perceptron-page .baseplate {
     width:100%; min-width:0; min-height:0; padding:24px 12px;
-    grid-template-columns:minmax(0,1fr);
-    grid-template-areas:"leds" "weights" "circuit" "meter";
-    gap:36px; align-items:start;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-areas:"leds leds" "weights weights" "circuit meter";
+    gap:32px 12px; align-items:start;
   }
   .perceptron-page .led-module { width:min(100%,290px); margin:0; justify-self:center; padding:18px 16px 26px; }
   .perceptron-page .led-grid { gap:10px; }
@@ -236,23 +236,39 @@ h1 span { color: var(--orange); font-style: italic; }
   .perceptron-page .knob-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px 0; padding:7px 4px 12px; }
   .perceptron-page .knob-grid .knob-control { width:100%; max-width:76px; height:80px; }
   .perceptron-page .knob-grid .knob-dial { left:50%; transform:translateX(-50%); }
-  .perceptron-page .knob-control::before { left:0; right:0; font-size:6px; letter-spacing:0; }
+  .perceptron-page .knob-control::before { content:"−10 / +10"; left:0; right:0; font-size:7px; letter-spacing:0; }
+  .perceptron-page .bias-row .knob-control::before { content:"−30 / +30"; font-size:7px; }
   .perceptron-page .knob-value { left:2px; right:2px; font-size:12px; line-height:20px; }
   .perceptron-page .bias-label b { font-size:12px; }
   .perceptron-page .bias-label small { font-size:10px; }
   .perceptron-page .bias-line { width:20px; }
-  .perceptron-page .compute-module { width:min(100%,290px); margin:0; justify-self:center; min-height:0; }
-  .perceptron-page .compute-header h2 { font-size:12px; }
-  .perceptron-page .compute-header small { font-size:10px; }
-  .perceptron-page .digital-row { min-height:40px; }
-  .perceptron-page .digital-row span { font-size:11px; letter-spacing:0; }
-  .perceptron-page .digital-row strong { font-size:20px; }
-  .perceptron-page .compute-flow { font-size:10px; }
+  .perceptron-page .compute-module { width:100%; min-width:0; margin:0; justify-self:center; min-height:0; padding:8px; border-width:4px; }
+  .perceptron-page .compute-header { grid-template-columns:20px minmax(0,1fr) 8px; gap:4px; padding-inline:0; height:36px; }
+  .perceptron-page .compute-index { width:20px; height:24px; font-size:16px; }
+  .perceptron-page .compute-header h2 { font-size:clamp(8px,2.2vw,12px); letter-spacing:0; }
+  .perceptron-page .compute-header small { display:none; }
+  .perceptron-page .compute-status { width:8px; height:8px; }
+  .perceptron-page .digital-screen { padding:8px 5px; }
+  .perceptron-page .digital-row { display:grid; gap:4px; min-height:48px; padding-block:5px; }
+  .perceptron-page .digital-row span { font-size:10px; letter-spacing:0; }
+  .perceptron-page .digital-row strong { font-size:18px; justify-self:end; }
+  .perceptron-page .digital-row.activation { padding-inline:3px; }
+  .perceptron-page .compute-flow { display:none; }
   .perceptron-page .meter-module { width:min(100%,230px); height:auto; margin:0; justify-self:center; }
   .perceptron-page .meter-case { height:auto; }
   .perceptron-page .meter-face { height:auto; aspect-ratio:300 / 175; }
-  .perceptron-page .meter-base { height:60px; }
-  .perceptron-page .result-lamp-row small { font-size:11px; }
+  .perceptron-page .meter-numbers { inset:0; display:block; font-size:8px; }
+  .perceptron-page .meter-numbers span { position:absolute; top:70%; }
+  .perceptron-page .meter-numbers span:first-child { left:6%; }
+  .perceptron-page .meter-numbers span:nth-child(2) { top:8%; left:50%; transform:translateX(-50%); }
+  .perceptron-page .meter-numbers span:last-child { right:6%; }
+  .perceptron-page .meter-label { gap:6px; margin-left:0; }
+  .perceptron-page .meter-label h2 { font-size:12px; }
+  .perceptron-page .meter-case { padding:10px 6px 0; }
+  .perceptron-page .meter-base { height:50px; }
+  .perceptron-page .result-lamp-row { margin-left:0; gap:6px; }
+  .perceptron-page .result-lamp { flex-shrink:0; }
+  .perceptron-page .result-lamp-row small { font-size:clamp(8px,2.2vw,11px); letter-spacing:0; }
   .perceptron-page .result-lamp-row strong { font-size:18px; }
   .perceptron-page .getting-started { display:block; position:relative; z-index:6; margin:24px auto 0; max-width:380px; }
   .perceptron-page .getting-started > summary { display:list-item; padding:14px 18px; color:var(--ink); background:var(--cream); cursor:pointer; font-size:16px; }
@@ -281,6 +297,54 @@ h1 span { color: var(--orange); font-style: italic; }
   .perceptron-page .editor-input-row button { font-size:22px; min-height:44px; }
   .perceptron-page .editor-actions button { min-height:44px; padding:10px 18px; font-size:14px; }
   .perceptron-page .editor-sign { display:block; margin-right:auto; }
+}
+@media (min-width:600px) and (max-width:900px) {
+  .perceptron-page.mobile-landscape .hero { margin-bottom:12px; }
+  .perceptron-page.mobile-landscape .hero h1 { font-size:24px; }
+  .perceptron-page.mobile-landscape .hero p { font-size:12px; margin-top:2px; }
+  .perceptron-page.mobile-landscape .workbench { padding:10px; }
+  .perceptron-page.mobile-landscape .baseplate {
+    grid-template-columns:minmax(214px,1fr) minmax(214px,1fr);
+    grid-template-areas:"leds weights" "circuit meter";
+    padding:26px 12px 18px;
+    gap:32px 20px;
+  }
+  .perceptron-page.mobile-landscape .led-module { align-self:center; padding:16px 8px 24px; }
+  .perceptron-page.mobile-landscape .led-grid { gap:6px; }
+  .perceptron-page.mobile-landscape .knob-grid { gap:8px 0; }
+  .perceptron-page.mobile-landscape .knob-grid .knob-control { height:68px; }
+  .perceptron-page.mobile-landscape .knob-value { font-size:11px; line-height:16px; }
+  .perceptron-page.mobile-landscape .panel-caption { font-size:11px; margin-bottom:8px; }
+  .perceptron-page.mobile-landscape .compute-module { max-width:290px; }
+  .perceptron-page.mobile-landscape .digital-row { display:flex; min-height:38px; }
+  .perceptron-page.mobile-landscape .digital-row span { font-size:11px; }
+  .perceptron-page.mobile-landscape .digital-row strong { font-size:20px; }
+  .perceptron-page.mobile-landscape .compute-flow { display:flex; font-size:10px; }
+  .perceptron-page.mobile-landscape .meter-module { width:min(100%,230px); }
+  .perceptron-page.mobile-landscape .console { max-width:none; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); }
+  .perceptron-page.mobile-landscape .getting-started { max-width:none; }
+  .perceptron-page.mobile-landscape .getting-started > summary span { display:inline; margin-left:12px; }
+  .perceptron-page.mobile-landscape .sticky-notes { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (min-width:800px) and (max-width:900px) {
+  .perceptron-page.mobile-landscape .baseplate {
+    grid-template-columns:minmax(214px,1.1fr) minmax(204px,1.1fr) minmax(150px,.8fr) minmax(140px,.7fr);
+    grid-template-areas:"leds weights circuit meter";
+    gap:8px;
+    align-items:start;
+    padding-top:46px;
+  }
+  .perceptron-page.mobile-landscape .led-module,
+  .perceptron-page.mobile-landscape .compute-module { align-self:start; }
+  .perceptron-page.mobile-landscape .led-caption { font-size:10px; }
+  .perceptron-page.mobile-landscape .led-grid { gap:4px; }
+  .perceptron-page.mobile-landscape .panel-header { padding:16px 10px 2px; gap:6px; }
+  .perceptron-page.mobile-landscape .panel-header h2 { font-size:11px; letter-spacing:0; }
+  .perceptron-page.mobile-landscape .panel-caption { margin-inline:10px; }
+  .perceptron-page.mobile-landscape .digital-row { display:grid; min-height:48px; }
+  .perceptron-page.mobile-landscape .digital-row span { font-size:10px; }
+  .perceptron-page.mobile-landscape .digital-row strong { font-size:18px; }
+  .perceptron-page.mobile-landscape .compute-flow { display:none; }
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 

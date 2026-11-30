@@ -21,6 +21,10 @@
   const gettingStarted = $('#gettingStarted');
   const parentFrame = window.frameElement;
   const viewportWindow = parentFrame ? window.parent : window;
+  const landscapeLayout = viewportWindow.matchMedia('(orientation: landscape)');
+  const syncOrientation = () => document.body.classList.toggle('mobile-landscape', landscapeLayout.matches);
+  syncOrientation();
+  landscapeLayout.addEventListener('change', syncOrientation);
 
   gettingStarted.open = !mobileLayout.matches;
   mobileLayout.addEventListener('change', () => {
@@ -55,6 +59,12 @@
       const panel = document.querySelector(selector);
       if (!panel) return null;
       const rect = panel.getBoundingClientRect();
+      if (side === 'left' || side === 'right') {
+        return {
+          x: (side === 'left' ? rect.left + 5 : rect.right - 5) - base.left,
+          y: rect.top - base.top + rect.height * fraction
+        };
+      }
       return {
         x: rect.left - base.left + rect.width * fraction,
         y: (side === 'top' ? rect.top + 5 : rect.bottom - 5) - base.top
@@ -71,9 +81,14 @@
     const ns = 'http://www.w3.org/2000/svg';
 
     cableRuns.forEach((run, runIndex) => {
-      const vertical = mobile || (stacked && runIndex === 1);
-      const from = panelAnchor(run.from, vertical ? 'bottom' : 'top', vertical ? .75 : run.start);
-      const to = panelAnchor(run.to, 'top', vertical ? .75 : run.end);
+      const fromRect = document.querySelector(run.from).getBoundingClientRect();
+      const toRect = document.querySelector(run.to).getBoundingClientRect();
+      const horizontalMobile = mobile && toRect.left >= fromRect.right - 2;
+      const vertical = mobile ? !horizontalMobile : stacked && runIndex === 1;
+      const from = panelAnchor(run.from, horizontalMobile ? 'right' : vertical ? 'bottom' : 'top',
+        horizontalMobile ? .25 : vertical ? .75 : run.start);
+      const to = panelAnchor(run.to, horizontalMobile ? 'left' : 'top',
+        horizontalMobile ? .25 : vertical ? .75 : run.end);
       if (!from || !to) return;
 
       colors.forEach((colorClass, wireIndex) => {
@@ -81,11 +96,14 @@
         const startX = from.x + offset;
         const endX = to.x + offset;
         let d;
-        if (vertical) {
+        if (horizontalMobile) {
+          const middleX = (from.x + to.x) / 2;
+          d = `M ${from.x} ${from.y + offset} C ${middleX} ${from.y + offset}, ${middleX} ${to.y + offset}, ${to.x} ${to.y + offset}`;
+        } else if (vertical) {
           const middleY = (from.y + to.y) / 2 + offset * .25;
           d = `M ${startX} ${from.y} C ${startX} ${middleY}, ${endX} ${middleY}, ${endX} ${to.y}`;
         } else {
-          const lift = Math.max(14, Math.min(from.y, to.y) - 105 - wireIndex * 2);
+          const lift = Math.max(14, Math.min(from.y, to.y) - (mobile ? 26 : 105) - wireIndex * 2);
           d = `M ${startX} ${from.y} C ${startX} ${lift}, ${endX} ${lift}, ${endX} ${to.y}`;
         }
 
