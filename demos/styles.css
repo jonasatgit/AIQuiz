@@ -206,6 +206,7 @@ h1 span { color: var(--orange); font-style: italic; }
 .getting-started > summary { display:none; }
 .dial-editor { inset:auto; margin:0; }
 .editor-sign { display:none; }
+.machine-viewport { display:contents; }
 @media (max-width:1180px){.baseplate{grid-template-columns:minmax(210px,1fr) minmax(350px,1.4fr) 170px 205px;gap:10px;padding-left:20px;padding-right:20px}.knob-grid{padding-left:10px;padding-right:10px}.knob-control{width:67px}.wire-layer{opacity:.72}.meter-numbers{top:50px}.digital-screen{padding-left:7px;padding-right:7px}.digital-row strong{font-size:15px}}
 @media (max-width:1300px){.workbench{padding:22px}.baseplate{display:grid;grid-template-columns:minmax(210px,1fr) minmax(320px,1.4fr);grid-template-areas:"leds weights" "circuit meter";align-items:start;padding-top:110px;row-gap:100px;min-width:0;overflow:hidden}.led-module{grid-area:leds;width:min(100%,max(264px,90%));justify-self:center;margin:50px 0 0}.weight-panel{grid-area:weights}.compute-module{grid-area:circuit;margin:24px auto 0;width:min(240px,100%)}.meter-module{grid-area:meter;margin:24px auto 0;width:230px}.console{grid-template-columns:1fr}}
 @media (max-width:1000px){.sticky-notes{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
@@ -345,5 +346,35 @@ h1 span { color: var(--orange); font-style: italic; }
   .perceptron-page .digital-row strong { font-size:18px; }
   .perceptron-page .compute-flow { display:none; }
 }
+.perceptron-page.fit-machine .site-shell { padding-top:4px; }
+.perceptron-page.fit-machine .hero { margin-bottom:4px; padding-inline:10px; }
+.perceptron-page.fit-machine .hero h1 { font-size:18px; }
+.perceptron-page.fit-machine .hero p { display:none; }
+.perceptron-page.fit-machine .workbench { padding:4px; }
+.perceptron-page.fit-machine .machine-viewport { display:block; width:100%; }
+.perceptron-page.fit-machine .baseplate {
+  zoom:var(--machine-scale,1);
+  width:1040px;
+  grid-template-columns:200px 428px 178px 168px;
+  grid-template-areas:"leds weights circuit meter";
+  padding:12px;
+  gap:12px;
+  align-items:start;
+}
+.perceptron-page.fit-machine .led-module { width:200px; padding-inline:4px; align-self:start; }
+.perceptron-page.fit-machine .weight-panel { width:100%; }
+.perceptron-page.fit-machine .panel-header { padding:12px 10px 2px; }
+.perceptron-page.fit-machine .panel-header h2 { font-size:12px; }
+.perceptron-page.fit-machine .knob-grid { grid-template-columns:repeat(8,minmax(0,1fr)); gap:8px 4px; padding:4px 4px 8px; }
+.perceptron-page.fit-machine .knob-grid .knob-control,
+.perceptron-page.fit-machine .bias-row .knob-control { height:64px; }
+.perceptron-page.fit-machine .knob-control::before { display:none; }
+.perceptron-page.fit-machine .knob-dial { top:4px; }
+.perceptron-page.fit-machine .bias-label small { display:none; }
+.perceptron-page.fit-machine .compute-module { align-self:start; }
+.perceptron-page.fit-machine .digital-row { display:grid; min-height:42px; }
+.perceptron-page.fit-machine .digital-row span { font-size:10px; }
+.perceptron-page.fit-machine .digital-row strong { font-size:18px; }
+.perceptron-page.fit-machine .compute-flow { display:none; }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 

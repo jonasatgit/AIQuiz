@@ -21,6 +21,40 @@
   const gettingStarted = $('#gettingStarted');
   const parentFrame = window.frameElement;
   const viewportWindow = parentFrame ? window.parent : window;
+  const machineViewport = $('.machine-viewport');
+  const baseplate = $('.baseplate');
+  let fitFrame = 0;
+
+  function fitMachine() {
+    const viewport = viewportWindow.visualViewport;
+    const width = viewport?.width || viewportWindow.innerWidth;
+    const height = viewport?.height || viewportWindow.innerHeight;
+    const fit = width >= 600 && width <= 900 && width > height && height <= 500;
+    document.body.classList.toggle('fit-machine', fit);
+    if (!fit) {
+      baseplate.style.removeProperty('--machine-scale');
+      return;
+    }
+    if (!machineViewport.clientWidth || !baseplate.offsetWidth || !baseplate.offsetHeight) return;
+    const frameTop = parentFrame ? parentFrame.getBoundingClientRect().top + viewportWindow.scrollY : 0;
+    const machineTop = machineViewport.getBoundingClientRect().top + window.scrollY;
+    const availableHeight = Math.max(1, height - frameTop - machineTop - 8);
+    const scale = Math.min(1, machineViewport.clientWidth / baseplate.offsetWidth, availableHeight / baseplate.offsetHeight);
+    baseplate.style.setProperty('--machine-scale', String(scale));
+    drawWires();
+  }
+
+  function scheduleFit() {
+    cancelAnimationFrame(fitFrame);
+    fitFrame = requestAnimationFrame(fitMachine);
+  }
+
+  viewportWindow.addEventListener('resize', scheduleFit);
+  viewportWindow.visualViewport?.addEventListener('resize', scheduleFit);
+  window.addEventListener('resize', scheduleFit);
+  window.addEventListener('message', event => {
+    if (event.source === window.parent && event.data?.type === 'demo-visibility' && event.data.visible) scheduleFit();
+  });
 
   gettingStarted.open = !mobileLayout.matches;
   mobileLayout.addEventListener('change', () => {
@@ -386,6 +420,7 @@
   buildInputs();
   buildKnobs();
   update();
+  scheduleFit();
   requestAnimationFrame(() => requestAnimationFrame(drawWires));
   let wireResizeFrame = 0;
   window.addEventListener('resize', () => {
